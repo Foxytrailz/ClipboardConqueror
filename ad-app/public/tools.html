@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tools - AdRevenue Calculator</title>
+    <meta name="description" content="Calculate your potential ad revenue with our free tools">
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        .calculator {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin: 2rem 0;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        .result-box {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        .result-value {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="/" class="logo">💰 AdRevenue</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/blog">Blog</a></li>
+                <li><a href="/tools">Tools</a></li>
+                <li><a href="/about">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="ad-banner">
+            <div class="ad-label">Advertisement</div>
+            <div class="ad-placeholder">728x90 Leaderboard Ad Space</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="main-content">
+            <div class="content-area">
+                <h1>Ad Revenue Calculator</h1>
+                <p>Estimate your potential monthly earnings from website ads</p>
+
+                <div class="calculator">
+                    <div class="form-group">
+                        <label for="dailyVisitors">Daily Visitors</label>
+                        <input type="number" id="dailyVisitors" placeholder="e.g., 1000" value="1000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pageViews">Average Page Views per Visitor</label>
+                        <input type="number" id="pageViews" placeholder="e.g., 2.5" value="2.5" step="0.1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ctr">Click-Through Rate (CTR) %</label>
+                        <input type="number" id="ctr" placeholder="e.g., 1.5" value="1.5" step="0.1">
+                        <small style="color: #6b7280;">Average CTR is 0.5% - 2%</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cpc">Cost Per Click (CPC) $</label>
+                        <input type="number" id="cpc" placeholder="e.g., 0.50" value="0.50" step="0.01">
+                        <small style="color: #6b7280;">Average CPC varies by niche ($0.20 - $2.00)</small>
+                    </div>
+
+                    <button class="btn" onclick="calculateRevenue()" style="width: 100%; cursor: pointer; border: none; font-size: 1rem;">
+                        Calculate Revenue
+                    </button>
+
+                    <div id="results" style="display: none;">
+                        <div class="result-box">
+                            <div>Estimated Monthly Revenue</div>
+                            <div class="result-value" id="monthlyRevenue">$0</div>
+                            <div style="opacity: 0.9;">
+                                <div>Daily: $<span id="dailyRevenue">0</span></div>
+                                <div>Yearly: $<span id="yearlyRevenue">0</span></div>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 2rem; padding: 1.5rem; background: #f3f4f6; border-radius: 8px;">
+                            <h3>Breakdown</h3>
+                            <p><strong>Monthly Page Views:</strong> <span id="monthlyPageViews">0</span></p>
+                            <p><strong>Monthly Ad Clicks:</strong> <span id="monthlyClicks">0</span></p>
+                            <p><strong>Revenue per 1000 views (RPM):</strong> $<span id="rpm">0</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ad-banner">
+                    <div class="ad-label">Advertisement</div>
+                    <div class="ad-placeholder">336x280 Rectangle Ad Space</div>
+                </div>
+
+                <div style="margin-top: 3rem;">
+                    <h2>Tips to Increase Your Ad Revenue</h2>
+                    <div class="article-card">
+                        <h3>1. Increase Traffic</h3>
+                        <p>More visitors = more ad impressions. Focus on SEO, social media, and content marketing.</p>
+                    </div>
+                    <div class="article-card">
+                        <h3>2. Improve CTR</h3>
+                        <p>Strategic ad placement and relevant ads can significantly boost click-through rates.</p>
+                    </div>
+                    <div class="article-card">
+                        <h3>3. Target High-CPC Niches</h3>
+                        <p>Finance, insurance, and legal topics typically have higher CPC rates.</p>
+                    </div>
+                    <div class="article-card">
+                        <h3>4. Optimize Ad Placement</h3>
+                        <p>Test different ad positions and formats to find what works best for your audience.</p>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="sidebar">
+                <div class="sidebar-ad">
+                    <div class="ad-label">Advertisement</div>
+                    <div class="ad-placeholder">300x250 Medium Rectangle</div>
+                </div>
+                <div class="sidebar-ad">
+                    <div class="ad-label">Advertisement</div>
+                    <div class="ad-placeholder">300x600 Half Page</div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About AdRevenue</h3>
+                    <p>We help content creators monetize their websites through strategic ad placements and quality content.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/blog">Blog</a></li>
+                        <li><a href="/tools">Tools</a></li>
+                        <li><a href="/about">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Ad Network Guide</a></li>
+                        <li><a href="#">Monetization Tips</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p>&copy; 2025 AdRevenue. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+    <script>
+        function calculateRevenue() {
+            const dailyVisitors = parseFloat(document.getElementById('dailyVisitors').value) || 0;
+            const pageViewsPerVisitor = parseFloat(document.getElementById('pageViews').value) || 0;
+            const ctr = parseFloat(document.getElementById('ctr').value) || 0;
+            const cpc = parseFloat(document.getElementById('cpc').value) || 0;
+
+            const dailyPageViews = dailyVisitors * pageViewsPerVisitor;
+            const monthlyPageViews = dailyPageViews * 30;
+            const monthlyClicks = monthlyPageViews * (ctr / 100);
+            const monthlyRevenue = monthlyClicks * cpc;
+            const dailyRevenue = monthlyRevenue / 30;
+            const yearlyRevenue = monthlyRevenue * 12;
+            const rpm = (monthlyRevenue / monthlyPageViews) * 1000;
+
+            document.getElementById('results').style.display = 'block';
+            document.getElementById('monthlyRevenue').textContent = '$' + monthlyRevenue.toFixed(2);
+            document.getElementById('dailyRevenue').textContent = dailyRevenue.toFixed(2);
+            document.getElementById('yearlyRevenue').textContent = yearlyRevenue.toFixed(2);
+            document.getElementById('monthlyPageViews').textContent = monthlyPageViews.toLocaleString();
+            document.getElementById('monthlyClicks').textContent = monthlyClicks.toFixed(0);
+            document.getElementById('rpm').textContent = rpm.toFixed(2);
+
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    </script>
+</body>
+</html>
